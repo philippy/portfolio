@@ -72,17 +72,13 @@ html[data-lang="pt"] .lang .knob{transform:translateX(100%)}
 /* Hero: who (headline) > action > proof (reel) > results (chapters) > clients */
 .hero{padding-block:40px 40px}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:end}
-.avail{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font:400 12px/1.5 var(--mono);color:var(--muted);margin-bottom:20px}
-.avail b{font:500 13px var(--sans);color:var(--ink)}
 .hero h1{font-size:clamp(2.5rem,5.6vw,5rem);font-weight:400;letter-spacing:-.05em;line-height:.95}
 .hero h1 .line{display:block;overflow:hidden;padding-bottom:.2em;margin-bottom:-.18em}
 html[data-lang="pt"] .hero h1{font-size:clamp(2.5rem,5vw,4.4rem)}
 .hero h1 .line > span{display:inline-block}
+.lede-h{margin-top:20px;font-size:clamp(1.15rem,1.9vw,1.5rem);line-height:1.35;letter-spacing:-.02em;max-width:40ch;text-wrap:balance}
 .h1-sub{margin-top:18px;font:400 13px/1.5 var(--mono);color:var(--muted);letter-spacing:.02em;max-width:64ch}
 .side{display:flex;flex-direction:column;gap:18px}
-.dot{position:relative;width:9px;height:9px;border-radius:50%;background:var(--live);flex:none}
-.dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--live);animation:ping 2s var(--ease) infinite}
-@keyframes ping{0%{transform:scale(1);opacity:.6}80%,100%{transform:scale(2.6);opacity:0}}
 .intro{font-size:16px;line-height:1.5;max-width:34ch}
 .hero-cta{display:flex;gap:10px;flex-wrap:wrap}
 .hero-langs{font:400 12px/1.5 var(--mono);color:var(--muted)}
@@ -305,7 +301,7 @@ section{padding-block:88px}
   @keyframes rise{from{transform:translateY(60%)}to{transform:none}}
 }
 @media (prefers-reduced-motion:reduce){
-  .track,.dot::after,.flow .ln.live{animation:none}
+  .track,.flow .ln.live{animation:none}
   *{transition-duration:.01ms !important}
 }
 
@@ -365,12 +361,12 @@ section{padding-block:88px}
     <div class="wrap">
       <div class="hero-grid">
         <div class="hero-title">
-          <p class="avail"><span class="dot" aria-hidden="true"></span><b><span lang="en">Open to new roles</span><span lang="pt">Aberto a novas oportunidades</span></b><span lang="en">Senior, Staff and design leadership roles · Remote (LATAM) or hybrid in Brazil</span><span lang="pt">Vagas Sênior, Staff e de liderança de design · Remoto (LATAM) ou híbrido no Brasil</span></p>
           <h1>
-            <span class="line"><span lang="en">Hands-on design</span><span lang="pt">Líder de design</span></span>
-            <span class="line"><span lang="en">leader for AI and</span><span lang="pt">hands-on em produtos</span></span>
-            <span class="line"><span lang="en">data products</span><span lang="pt">de IA e dados</span></span>
+            <span class="line"><span lang="en">Hands-on leader</span><span lang="pt">Líder hands-on em</span></span>
+            <span class="line"><span lang="en">in digital solutions</span><span lang="pt">soluções digitais</span></span>
           </h1>
+          <p class="lede-h" lang="en">I create what sets your company apart and turn an idea into an experience.</p>
+          <p class="lede-h" lang="pt">Crio o diferencial da sua empresa e transformo uma ideia em experiência.</p>
           <p class="h1-sub" lang="en">Principal Product Designer · Design Manager · 16 years · from research to production code</p>
           <p class="h1-sub" lang="pt">Principal Product Designer · Design Manager · 16 anos · da pesquisa ao código em produção</p>
         </div>

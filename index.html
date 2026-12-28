@@ -103,6 +103,7 @@ html[data-lang="pt"] .hero h1{font-size:clamp(2.5rem,5vw,4.4rem)}
 .chapters .co{font:400 12px/1.4 var(--mono);color:var(--muted)}
 .chapters .rs{font-size:22px;letter-spacing:-.035em;line-height:1.1;font-variant-numeric:tabular-nums}
 .chapters .ds{font-size:13px;line-height:1.4;color:var(--muted)}
+.usflag{display:inline-block;width:18px;height:12px;border-radius:2px;vertical-align:-1px;box-shadow:0 0 0 1px rgba(128,128,128,.35)}
 .chapters [aria-current="true"] .co{color:var(--ink)}
 
 /* Marquee */
@@ -171,6 +172,7 @@ section{padding-block:88px}
 .case h3{font-size:clamp(1.7rem,3.2vw,2.4rem);max-width:20ch}
 .case .meta{display:flex;flex-wrap:wrap;gap:8px}
 .case .meta span{font-size:12px;padding:5px 11px;border-radius:999px;background:var(--soft)}
+.case .meta span span{padding:0;background:none}
 .case h4{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:10px}
 .case p,.case li{font-size:15.5px;line-height:1.62;color:#2B2B29;max-width:60ch}
 .case ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:10px}
@@ -385,9 +387,9 @@ section{padding-block:88px}
       <figure class="reel" id="reel">
         <div class="reel-stage">
           <video id="heroReel" autoplay muted loop playsinline preload="metadata" width="1440" height="810" poster="media/hero-reel-v1-start.jpg" data-poster="media/hero-reel-v1-poster.jpg" aria-label="Philippy Gonzales, 80-second reel / vídeo de 80 segundos">
-            <source src="media/hero-reel-v2-sm.mp4" type="video/mp4" media="(max-width:620px)">
-            <source src="media/hero-reel-v2.webm" type='video/webm; codecs="av01.0.08M.08,opus"'>
-            <source src="media/hero-reel-v2.mp4" type="video/mp4">
+            <source src="media/hero-reel-v3-sm.mp4" type="video/mp4" media="(max-width:620px)">
+            <source src="media/hero-reel-v3.webm" type='video/webm; codecs="av01.0.08M.08,opus"'>
+            <source src="media/hero-reel-v3.mp4" type="video/mp4">
           </video>
           <script>/* Reduced motion or data saver: hold the poster, no autoplay */
           (function(){var v=document.getElementById('heroReel'),c=navigator.connection;
@@ -405,7 +407,7 @@ section{padding-block:88px}
           <li><button type="button" data-t="8.5" data-e="14.4"><span class="co">Embraer</span><span class="rs"><span lang="en">US$2M</span><span lang="pt">US$ 2 mi</span></span><span class="ds"><span lang="en">saved in the first month</span><span lang="pt">economizados no primeiro mês</span></span></button></li>
           <li><button type="button" data-t="14.5" data-e="20.3"><span class="co">EmbraerX</span><span class="rs"><span lang="en">1 min 30</span><span lang="pt">1min30</span></span><span class="ds"><span lang="en">to report a case, down from 5 to 10 min. Prototype, field-tested</span><span lang="pt">para reportar um caso, antes de 5 a 10 min. Protótipo, em campo</span></span></button></li>
           <li><button type="button" data-t="20.4" data-e="26.1"><span class="co">Cogna</span><span class="rs">+74%</span><span class="ds"><span lang="en">conversions, 30 days later</span><span lang="pt">em conversões, 30 dias depois</span></span></button></li>
-          <li><button type="button" data-t="26.2" data-e="33.2"><span class="co">Tenetic</span><span class="rs"><span lang="en">From zero to market</span><span lang="pt">Do zero ao mercado</span></span><span class="ds"><span lang="en">media pitches built with data and AI</span><span lang="pt">pitch de mídia criado com dados e IA</span></span></button></li>
+          <li><button type="button" data-t="26.2" data-e="33.2"><span class="co">Tenetic</span><span class="rs"><span lang="en">Thesis to market</span><span lang="pt">Da tese ao mercado</span></span><span class="ds"><span lang="en">digital product for a venture-backed New York startup</span><span lang="pt">produto digital para uma startup investida de Nova Iorque</span> <svg class="usflag" viewBox="0 0 30 20" role="img" aria-label="USA"><path fill="#fff" d="M0 0h30v20H0z"/><path stroke="#b22234" stroke-width="1.54" d="M0 .77h30M0 3.85h30M0 6.92h30M0 10h30M0 13.08h30M0 16.15h30M0 19.23h30"/><path fill="#3c3b6e" d="M0 0h13v10.77H0z"/><path stroke="#fff" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="0 2.4" d="M1.6 1.6h11M2.8 3.5h9M1.6 5.4h11M2.8 7.3h9M1.6 9.2h11"/></svg></span></button></li>
           <li><button type="button" data-t="33.3" data-e="40.2"><span class="co">e-Portos</span><span class="rs"><span lang="en">13 min → secs</span><span lang="pt">13 min → seg</span></span><span class="ds"><span lang="en">to find a process. Proof of concept</span><span lang="pt">para achar um processo. Prova de conceito</span></span></button></li>
           <li><button type="button" data-t="40.3" data-e="46.2"><span class="co">Mizu / Polimix</span><span class="rs"><span lang="en">8 → 2 days</span><span lang="pt">8 → 2 dias</span></span><span class="ds"><span lang="en">to approve a new customer, in production</span><span lang="pt">para aprovar um cliente novo, em produção</span></span></button></li>
           <li><button type="button" data-t="46.3" data-e="60.2"><span class="co"><span lang="en">My own products</span><span lang="pt">Meus produtos</span></span><span class="rs"><span lang="en">3 products</span><span lang="pt">3 produtos</span></span><span class="ds"><span lang="en">Onda Coletivo, Entre Ondas and Creator</span><span lang="pt">Onda Coletivo, Entre Ondas e Creator</span></span></button></li>
@@ -729,8 +731,8 @@ section{padding-block:88px}
       <article class="case" id="tenetic">
         <div class="txt">
           <span class="tag">02 · Tenetic</span>
-          <h3><span lang="en">A media sales pitch, built from data and AI almost instantly</span><span lang="pt">Uma proposta de mídia montada a partir de dados e IA, quase na hora</span></h3>
-          <div class="meta"><span lang="en">New York · Venture-backed</span><span lang="pt">Nova York · Venture capital</span><span lang="en">Broadcast media</span><span lang="pt">Mídia broadcast</span><span lang="en">Product · UX strategy</span><span lang="pt">Produto · Estratégia UX</span></div>
+          <h3><span lang="en">From a thesis to a digital product in the market</span><span lang="pt">Da tese para um produto digital no mercado</span></h3>
+          <div class="meta"><span><span lang="en">Venture-backed startup from New York</span><span lang="pt">Startup investida de Nova Iorque</span> <svg class="usflag" viewBox="0 0 30 20" role="img" aria-label="USA"><path fill="#fff" d="M0 0h30v20H0z"/><path stroke="#b22234" stroke-width="1.54" d="M0 .77h30M0 3.85h30M0 6.92h30M0 10h30M0 13.08h30M0 16.15h30M0 19.23h30"/><path fill="#3c3b6e" d="M0 0h13v10.77H0z"/><path stroke="#fff" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="0 2.4" d="M1.6 1.6h11M2.8 3.5h9M1.6 5.4h11M2.8 7.3h9M1.6 9.2h11"/></svg></span><span lang="en">Broadcast media</span><span lang="pt">Mídia broadcast</span><span lang="en">Product · UX strategy</span><span lang="pt">Produto · Estratégia UX</span></div>
           <p lang="en">People who sell TV airtime spend a lot of time building presentations. Each one has to justify why a company should buy a slot on channel X instead of Y, on a given day, at a given hour, for a given audience. Tenetic's founders already had the data to answer that. They needed a product that turned it into a pitch.</p>
           <p lang="pt">Quem vende espaço de mídia na TV gasta muito tempo montando apresentações. Cada uma precisa justificar por que uma empresa deve comprar espaço no canal X e não no Y, em determinado dia, horário e público. Os fundadores da Tenetic já tinham os dados. Faltava um produto que os transformasse em proposta.</p>
           <h4><span lang="en">What I did</span><span lang="pt">O que eu fiz</span></h4>

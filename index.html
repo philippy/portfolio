@@ -69,29 +69,45 @@ html[data-lang="pt"] .lang .knob{transform:translateX(100%)}
 .lang button{position:relative;z-index:1;font:500 11px var(--mono);letter-spacing:.06em;background:transparent;border:0;padding:5px 11px;cursor:pointer;color:var(--muted)}
 .lang button[aria-pressed="true"]{color:var(--ink)}
 
-/* Hero */
-.hero{padding-block:56px 40px}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:end}
-.hero h1{font-size:clamp(2.6rem,7vw,6.4rem);font-weight:400;letter-spacing:-.055em;line-height:.92}
-.hero h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
+/* Hero: who (headline) > action > proof (reel) > results (chapters) > clients */
+.hero{padding-block:40px 40px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:end}
+.avail{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font:400 12px/1.5 var(--mono);color:var(--muted);margin-bottom:20px}
+.avail b{font:500 13px var(--sans);color:var(--ink)}
+.hero h1{font-size:clamp(2.5rem,5.6vw,5rem);font-weight:400;letter-spacing:-.05em;line-height:.95}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.2em;margin-bottom:-.18em}
+html[data-lang="pt"] .hero h1{font-size:clamp(2.5rem,5vw,4.4rem)}
 .hero h1 .line > span{display:inline-block}
-.h1-sub{margin-top:22px;font:400 13px/1.5 var(--mono);color:var(--muted);letter-spacing:.02em;max-width:52ch}
-.side{display:flex;flex-direction:column;gap:20px}
-.status{background:var(--soft);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:16px}
-.status .row1{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500}
+.h1-sub{margin-top:18px;font:400 13px/1.5 var(--mono);color:var(--muted);letter-spacing:.02em;max-width:64ch}
+.side{display:flex;flex-direction:column;gap:18px}
 .dot{position:relative;width:9px;height:9px;border-radius:50%;background:var(--live);flex:none}
 .dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--live);animation:ping 2s var(--ease) infinite}
 @keyframes ping{0%{transform:scale(1);opacity:.6}80%,100%{transform:scale(2.6);opacity:0}}
-.langs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.langs li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);opacity:.38;transition:opacity .5s var(--ease)}
-.langs li:first-child{border-top:0}
-.langs li.on{opacity:1}
-.langs .hi{font-size:26px;font-weight:500;letter-spacing:-.03em;line-height:1}
-.langs .nm{font:400 12px var(--mono);color:var(--muted);white-space:nowrap}
-.status .small{font:400 12px var(--mono);color:var(--muted)}
-.intro{font-size:15px;line-height:1.5;text-align:right;max-width:30ch;margin-left:auto}
-.hero-cta{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
-.open{font:400 12px/1.5 var(--mono);color:var(--muted);text-align:right;max-width:34ch;margin:0 0 0 auto}
+.intro{font-size:16px;line-height:1.5;max-width:34ch}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero-langs{font:400 12px/1.5 var(--mono);color:var(--muted)}
+
+/* Hero reel */
+.reel{margin:32px 0 0}
+.reel-stage{position:relative;border-radius:var(--r);overflow:hidden;background:#04040c;aspect-ratio:16/9}
+.reel-stage video{display:block;width:100%;height:100%;object-fit:cover}
+.reel-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:12px}
+.reel-ctl{display:flex;gap:8px;flex:none}
+.reel-ctl button{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;justify-content:center;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 13px var(--sans);cursor:pointer;transition:border-color .25s}
+.reel-ctl button:hover{border-color:var(--ink)}
+.reel-ctl button:focus-visible{border-radius:999px}
+.reel-ctl svg{width:16px;height:16px;fill:currentColor;flex:none}
+.reel-ctl [data-on="true"] .off,.reel-ctl [data-on="false"] .on{display:none}
+.reel-note{font:400 12px/1.5 var(--mono);color:var(--muted)}
+.chapters{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 16px}
+.chapters button{position:relative;display:flex;flex-direction:column;gap:5px;width:100%;height:100%;padding:14px 0 6px;border:0;background:transparent;color:var(--ink);text-align:left;font-family:var(--sans);cursor:pointer}
+.chapters button::before,.chapters button::after{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--line);transition:background .25s}
+.chapters button::after{background:var(--ink);transform:scaleX(var(--p,0));transform-origin:left}
+.chapters button:hover::before{background:#A9A9A4}
+.chapters .co{font:400 12px/1.4 var(--mono);color:var(--muted)}
+.chapters .rs{font-size:22px;letter-spacing:-.035em;line-height:1.1;font-variant-numeric:tabular-nums}
+.chapters .ds{font-size:13px;line-height:1.4;color:var(--muted)}
+.chapters [aria-current="true"] .co{color:var(--ink)}
 
 /* Marquee */
 .marquee{padding-block:28px 8px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
@@ -295,15 +311,21 @@ section{padding-block:88px}
 
 @media (max-width:960px){
   .hero-grid,.head,.about-grid,.svc-grid,.case{grid-template-columns:minmax(0,1fr)}
-  .intro{text-align:left;margin-left:0}
-  .hero-cta{justify-content:flex-start}
-  .side{max-width:420px}
+  .hero-grid{gap:24px}
+  .side{max-width:460px}
   .visual{position:static}
   .approach{grid-template-columns:repeat(2,minmax(0,1fr))}
   .lead-grid{grid-template-columns:minmax(0,1fr)}
   .nav{display:none}
 }
 @media (max-width:620px){
+  .hero{padding-top:24px}
+  .reel{margin-inline:calc(50% - 50vw)}
+  .reel-stage{border-radius:0}
+  .reel-row{padding-inline:20px}
+  .reel-ctl .tx{display:none}
+  .chapters{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:20px;padding:0 20px 8px;gap:14px}
+  .chapters li{flex:0 0 172px;scroll-snap-align:start}
   section{padding-block:64px}
   .cards{grid-template-columns:minmax(0,1fr)}
   .card{min-height:0}
@@ -340,34 +362,59 @@ section{padding-block:88px}
 
 <main id="top">
   <div class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-title">
-        <h1>
-          <span class="line"><span lang="en">Hands-on design</span><span lang="pt">Líder de design</span></span>
-          <span class="line"><span lang="en">leader for AI and</span><span lang="pt">hands-on em</span></span>
-          <span class="line"><span lang="en">data products</span><span lang="pt">produtos de IA</span></span>
-          <span class="line" lang="pt"><span>e dados</span></span>
-        </h1>
-        <p class="h1-sub" lang="en">Principal Product Designer · Design Manager · 16 years · from research to production code</p>
-        <p class="h1-sub" lang="pt">Principal Product Designer · Design Manager · 16 anos · da pesquisa ao código em produção</p>
-      </div>
-      <div class="side">
-        <div class="status">
-          <div class="row1"><span class="dot" aria-hidden="true"></span><span lang="en">Open to new roles</span><span lang="pt">Aberto a novas oportunidades</span></div>
-          <ul class="langs" id="langs">
-            <li class="on"><span class="hi">Hello</span><span class="nm">English</span></li>
-            <li><span class="hi">Hola</span><span class="nm">Español</span></li>
-            <li><span class="hi">Olá</span><span class="nm">Português</span></li>
-          </ul>
-          <div class="small"><span lang="en">I work in three languages</span><span lang="pt">Trabalho em três idiomas</span></div>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-title">
+          <p class="avail"><span class="dot" aria-hidden="true"></span><b><span lang="en">Open to new roles</span><span lang="pt">Aberto a novas oportunidades</span></b><span lang="en">Senior, Staff and design leadership roles · Remote (LATAM) or hybrid in Brazil</span><span lang="pt">Vagas Sênior, Staff e de liderança de design · Remoto (LATAM) ou híbrido no Brasil</span></p>
+          <h1>
+            <span class="line"><span lang="en">Hands-on design</span><span lang="pt">Líder de design</span></span>
+            <span class="line"><span lang="en">leader for AI and</span><span lang="pt">hands-on em produtos</span></span>
+            <span class="line"><span lang="en">data products</span><span lang="pt">de IA e dados</span></span>
+          </h1>
+          <p class="h1-sub" lang="en">Principal Product Designer · Design Manager · 16 years · from research to production code</p>
+          <p class="h1-sub" lang="pt">Principal Product Designer · Design Manager · 16 anos · da pesquisa ao código em produção</p>
         </div>
-        <p class="intro" lang="en">Hi, I'm Philippy. I design AI and data products, from research to a working prototype.</p>
-        <p class="intro" lang="pt">Oi, sou o Philippy. Eu desenho produtos de IA e dados, da pesquisa ao protótipo funcionando.</p>
-        <div class="hero-cta">
-          <a class="pill solid" href="#work"><span lang="en">See the work</span><span lang="pt">Ver trabalhos</span> <span class="ar">→</span></a>
+        <div class="side">
+          <p class="intro" lang="en">Hi, I'm Philippy. I design AI and data products, from research to a working prototype.</p>
+          <p class="intro" lang="pt">Oi, sou o Philippy. Eu desenho produtos de IA e dados, da pesquisa ao protótipo funcionando.</p>
+          <div class="hero-cta">
+            <a class="pill solid" href="#work"><span lang="en">See the work</span><span lang="pt">Ver trabalhos</span> <span class="ar">→</span></a>
+            <a class="pill" href="#contact"><span lang="en">Hire me</span><span lang="pt">Me contrate</span></a>
+          </div>
+          <p class="hero-langs"><span lang="en">I work in English, Spanish and Portuguese</span><span lang="pt">Trabalho em português, inglês e espanhol</span></p>
         </div>
-        <p class="open"><span lang="en">Senior, Staff and design leadership roles · Remote (LATAM) or hybrid in Brazil</span><span lang="pt">Vagas Sênior, Staff e de liderança de design · Remoto (LATAM) ou híbrido no Brasil</span></p>
       </div>
+
+      <figure class="reel" id="reel">
+        <div class="reel-stage">
+          <video id="heroReel" autoplay muted loop playsinline preload="metadata" width="1440" height="810" poster="media/hero-reel-v1-start.jpg" data-poster="media/hero-reel-v1-poster.jpg" aria-label="Philippy Gonzales, 80-second reel / vídeo de 80 segundos">
+            <source src="media/hero-reel-v1-sm.mp4" type="video/mp4" media="(max-width:620px)">
+            <source src="media/hero-reel-v1.webm" type='video/webm; codecs="av01.0.08M.08,opus"'>
+            <source src="media/hero-reel-v1.mp4" type="video/mp4">
+          </video>
+          <script>/* Reduced motion or data saver: hold the poster, no autoplay */
+          (function(){var v=document.getElementById('heroReel'),c=navigator.connection;
+            if(matchMedia('(prefers-reduced-motion: reduce)').matches||(c&&c.saveData)){v.removeAttribute('autoplay');v.autoplay=false;v.preload='none';v.poster=v.getAttribute('data-poster');v.setAttribute('data-calm','');v.pause();}
+          })();</script>
+        </div>
+        <div class="reel-row">
+          <p class="reel-note"><span lang="en">The reel is in Portuguese. Every result is in English here. Pick one to jump to it.</span><span lang="pt">Escolha um resultado para ir direto a ele no vídeo.</span></p>
+          <div class="reel-ctl">
+            <button type="button" id="reelSound" data-on="false"><svg class="off" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 4.5 5H2v6h2.5L8 14zM10 5.7l.9-.9 1.6 1.6 1.6-1.6.9.9L13.400 7.300 15 8.900l-.9.9-1.600-1.600-1.600 1.600-.9-.9 1.600-1.600z"/></svg><svg class="on" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 4.500 5H2v6h2.500L8 14zM10 5.200a3.400 3.400 0 0 1 0 5.600V9.200a2 2 0 0 0 0-2.400zM10 2.600a6 6 0 0 1 0 10.800v-1.400a4.700 4.700 0 0 0 0-8z"/></svg><span class="off tx"><span lang="en">Sound on</span><span lang="pt">Ativar som</span></span><span class="on tx"><span lang="en">Mute</span><span lang="pt">Silenciar</span></span></button>
+            <button type="button" id="reelPlay" data-on="true"><svg class="on" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><svg class="off" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.500 2.500v11l9-5.500z"/></svg></button>
+          </div>
+        </div>
+        <ul class="chapters" id="reelChapters">
+          <li><button type="button" data-t="8.5" data-e="14.4"><span class="co">Embraer</span><span class="rs"><span lang="en">US$2M</span><span lang="pt">US$ 2 mi</span></span><span class="ds"><span lang="en">saved in the first month</span><span lang="pt">economizados no primeiro mês</span></span></button></li>
+          <li><button type="button" data-t="14.5" data-e="20.3"><span class="co">EmbraerX</span><span class="rs"><span lang="en">1 min 30</span><span lang="pt">1min30</span></span><span class="ds"><span lang="en">to report a case, down from 5 to 10 min. Prototype, field-tested</span><span lang="pt">para reportar um caso, antes de 5 a 10 min. Protótipo, em campo</span></span></button></li>
+          <li><button type="button" data-t="20.4" data-e="26.1"><span class="co">Cogna</span><span class="rs">+74%</span><span class="ds"><span lang="en">conversions, 30 days later</span><span lang="pt">em conversões, 30 dias depois</span></span></button></li>
+          <li><button type="button" data-t="26.2" data-e="33.2"><span class="co">Tenetic</span><span class="rs"><span lang="en">From zero to market</span><span lang="pt">Do zero ao mercado</span></span><span class="ds"><span lang="en">media pitches built with data and AI</span><span lang="pt">pitch de mídia criado com dados e IA</span></span></button></li>
+          <li><button type="button" data-t="33.3" data-e="40.2"><span class="co">e-Portos</span><span class="rs"><span lang="en">13 min → secs</span><span lang="pt">13 min → seg</span></span><span class="ds"><span lang="en">to find a process. Proof of concept</span><span lang="pt">para achar um processo. Prova de conceito</span></span></button></li>
+          <li><button type="button" data-t="40.3" data-e="46.2"><span class="co">Mizu / Polimix</span><span class="rs"><span lang="en">8 → 2 days</span><span lang="pt">8 → 2 dias</span></span><span class="ds"><span lang="en">to approve a new customer, in production</span><span lang="pt">para aprovar um cliente novo, em produção</span></span></button></li>
+          <li><button type="button" data-t="46.3" data-e="60.2"><span class="co"><span lang="en">My own products</span><span lang="pt">Meus produtos</span></span><span class="rs"><span lang="en">3 products</span><span lang="pt">3 produtos</span></span><span class="ds"><span lang="en">Onda Coletivo, Entre Ondas and Creator</span><span lang="pt">Onda Coletivo, Entre Ondas e Creator</span></span></button></li>
+          <li><button type="button" data-t="60.3" data-e="66"><span class="co"><span lang="en">AI agents</span><span lang="pt">Agentes de IA</span></span><span class="rs"><span lang="en">Less manual work</span><span lang="pt">Menos trabalho manual</span></span><span class="ds"><span lang="en">in support, documents and billing</span><span lang="pt">em atendimento, documentos e cobrança</span></span></button></li>
+        </ul>
+      </figure>
     </div>
     <div class="marquee" aria-label="Clients">
       <div class="track">
@@ -995,12 +1042,49 @@ section{padding-block:88px}
     b.addEventListener('click',function(){setLang(b.getAttribute('data-set'))});
   });
 
-  // Language greeting rotation
+  // Hero reel: play/pause, sound, chapters
   try{
-    var lis=document.querySelectorAll('#langs li'), k=0;
-    if(lis.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-      setInterval(function(){lis[k].classList.remove('on');k=(k+1)%lis.length;lis[k].classList.add('on')},2200);
-    } else {lis.forEach(function(l){l.classList.add('on')})}
+    var reel=document.getElementById('heroReel'), stage=reel.parentNode;
+    var bPlay=document.getElementById('reelPlay'), bSound=document.getElementById('reelSound');
+    var chs=[].slice.call(document.querySelectorAll('#reelChapters button'));
+    var held=reel.hasAttribute('data-calm'), seen=true, raf=0;
+    var tryPlay=function(){var p=reel.play();if(p&&p.catch)p.catch(function(er){
+      if(er&&er.name==='NotAllowedError'){held=true;reel.poster=reel.getAttribute('data-poster');sync();}
+    });};
+    var sync=function(){
+      var pt=root.getAttribute('data-lang')==='pt', on=!reel.paused, snd=!reel.muted;
+      bPlay.setAttribute('data-on',on); bPlay.setAttribute('aria-label',on?(pt?'Pausar vídeo':'Pause video'):(pt?'Reproduzir vídeo':'Play video'));
+      bSound.setAttribute('data-on',snd); bSound.setAttribute('aria-label',snd?(pt?'Silenciar':'Mute'):(pt?'Ativar som':'Sound on'));
+    };
+    var paint=function(){
+      var t=reel.currentTime;
+      chs.forEach(function(b){
+        var a=+b.getAttribute('data-t'), z=+b.getAttribute('data-e'), on=t>=a-.05&&t<z;
+        b.style.setProperty('--p', on?Math.max(0,(t-a)/(z-a)):0);
+        if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
+      });
+    };
+    var tick=function(){paint();raf=reel.paused?0:requestAnimationFrame(tick);};
+    reel.addEventListener('play',function(){sync();if(!raf)tick();});
+    reel.addEventListener('pause',sync);
+    reel.addEventListener('volumechange',sync);
+    reel.addEventListener('seeked',paint);
+    bPlay.addEventListener('click',function(){if(reel.paused){held=false;tryPlay();}else{held=true;reel.pause();}});
+    bSound.addEventListener('click',function(){reel.muted=!reel.muted;if(!reel.muted&&reel.paused){held=false;tryPlay();}});
+    chs.forEach(function(b){b.addEventListener('click',function(){
+      var go=function(){reel.currentTime=+b.getAttribute('data-t');held=false;tryPlay();};
+      if(reel.readyState>0)go();else{reel.addEventListener('loadedmetadata',go,{once:true});reel.preload='auto';reel.load();}
+      var r=stage.getBoundingClientRect();
+      if(r.top<0||r.top>window.innerHeight*.6)window.scrollTo({top:window.scrollY+r.top-84});
+    });});
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){
+        seen=es[0].isIntersecting;
+        if(!seen)reel.pause();else if(!held)tryPlay();
+      },{threshold:0}).observe(document.getElementById('reel'));
+    }
+    new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-lang']});
+    sync(); if(!reel.paused)tick();
   }catch(e){}
 
   // Header border on scroll
